@@ -1,14 +1,11 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
+import {
+  origin, renderFeed, renderLlms, renderLlmsFull, renderNotFound, renderPages, renderSitemap,
+} from './pages.mjs';
 
 const repositoryRoot = fileURLToPath(new URL('../', import.meta.url));
-const origin = 'https://zent7x.com';
-const preservedRoutes = [
-  'blog', 'privacy', 'terms',
-  'blog/arriving-too-early', 'blog/instagram-is-ruining-your-relationship', 'blog/authorized-means-written', 'blog/chromium-in-the-terminal',
-  'blog/pack-the-repo-not-the-prompt', 'blog/zero-prompt-logging',
-];
 
 function normalizeBasePath(value) {
   if (!/^\/(?!\/)[A-Za-z0-9_/-]*$/.test(value)) {
@@ -80,17 +77,20 @@ export async function buildSite({
   }
   await cp(path.join(root, 'public'), output, { recursive: true });
 
-  // Production gets complete directory indexes as well as extensionless .html
-  // pages. In PR previews these routes redirect to production: the preserved
-  // React bundle assumes root routing and cannot safely hydrate under a prefix.
-  // No opaque JavaScript is modified to work around that assumption.
-  for (const route of preservedRoutes) {
-    const page = preview ? productionRedirect(route)
-      : await readFile(path.join(output, `${route}.html`), 'utf8');
-    const directory = path.join(output, route);
-    await mkdir(directory, { recursive: true });
-    await writeFile(path.join(directory, 'index.html'), page);
-    if (preview) await writeFile(path.join(output, `${route}.html`), page);
+  for (const [name, text] of Object.entries({
+    '404.html': renderNotFound(), 'feed.xml': renderFeed(), 'sitemap.xml': renderSitemap(),
+    'llms.txt': renderLlms(), 'llms-full.txt': renderLlmsFull(),
+  })) await writeFile(path.join(output, name), text);
+
+  // Each page is published as both <route>.html (the extensionless canonical URL
+  // on GitHub Pages) and <route>/index.html, so trailing-slash URLs work too.
+  // Pages use root-relative URLs, so PR previews redirect them to production.
+  const pages = renderPages();
+  for (const [route, html] of Object.entries(pages)) {
+    const page = preview ? productionRedirect(route) : html;
+    await mkdir(path.join(output, route), { recursive: true });
+    await writeFile(path.join(output, route, 'index.html'), page);
+    await writeFile(path.join(output, `${route}.html`), page);
   }
 
   if (preview) {
@@ -99,10 +99,10 @@ export async function buildSite({
     await writeFile(path.join(output, 'index.html'), previewHomepage(homepage, base));
     await markPreviewPages(output);
   }
-  return { output, base, preview, routeCount: preservedRoutes.length };
+  return { output, base, preview, routeCount: Object.keys(pages).length };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const result = await buildSite();
-  console.log(`Built homepage and ${result.routeCount} preserved routes in dist/${result.preview ? ` (preview: ${result.base})` : ''}.`);
+  console.log(`Built homepage and ${result.routeCount} pages in dist/${result.preview ? ` (preview: ${result.base})` : ''}.`);
 }

@@ -95,8 +95,9 @@ h1 em { font-style: normal; font-weight: 400; }
 .intro-copy .inline-link { color: var(--brand, var(--fg)); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
 .intro-copy .inline-link:hover { border-bottom-color: currentColor; }
 .intro-copy .inline-link:focus-visible { outline-color: var(--brand, var(--fg)); }
-.inline-link { display: inline-flex; align-items: center; gap: .3em; white-space: nowrap; line-height: 1.4; padding-bottom: .08em; }
-.link-logo { width: 1em; height: 1em; flex: none; object-fit: contain; }
+.inline-link { display: inline-flex; align-items: baseline; gap: .3em; white-space: nowrap; line-height: 1.4; padding-bottom: .08em; }
+/* Baseline alignment keeps link text level with its sentence; the mark drops to centre on it. */
+.link-logo { position: relative; top: .14em; width: 1em; height: 1em; flex: none; object-fit: contain; }
 .link-logo--v2 { width: 1.12em; height: 1.12em; margin-block: -.06em; }
 /* A shared, muted palette for the original portfolio marks. */
 .brand-warm, .brand-tally { --brand: #e4ae79; }
@@ -104,6 +105,7 @@ h1 em { font-style: normal; font-weight: 400; }
 .brand-terminal { --brand: #82b9d4; }
 .brand-grasp { --brand: #dba5b9; }
 .brand-cogrep { --brand: #bcc987; }
+.brand-guard { --brand: #8fc2a3; }
 .brand-rust { --brand: #bcc6ce; }
 .brand-typescript { --brand: #79bab5; }
 .site-white .brand-warm, .site-white .brand-tally { --brand: #9a5a28; }
@@ -111,6 +113,7 @@ h1 em { font-style: normal; font-weight: 400; }
 .site-white .brand-terminal { --brand: #356e8a; }
 .site-white .brand-grasp { --brand: #a35373; }
 .site-white .brand-cogrep { --brand: #617024; }
+.site-white .brand-guard { --brand: #3d7a55; }
 .site-white .brand-rust { --brand: #5d6770; }
 .site-white .brand-typescript { --brand: #377d77; }
 .link-logo--rust, .link-logo--typescript { display: inline-block; background: currentColor; }

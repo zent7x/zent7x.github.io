@@ -8,7 +8,7 @@ import { buildSite } from '../scripts/build.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const routes = [
-  'blog', 'privacy', 'terms', 'blog/arriving-too-early', 'blog/instagram-is-ruining-your-relationship', 'blog/authorized-means-written',
+  'blog', 'projects', 'privacy', 'terms', 'blog/arriving-too-early', 'blog/instagram-is-ruining-your-relationship', 'blog/authorized-means-written',
   'blog/chromium-in-the-terminal', 'blog/pack-the-repo-not-the-prompt',
   'blog/zero-prompt-logging',
 ];
@@ -31,21 +31,20 @@ async function htmlFiles(directory) {
   return files;
 }
 
-test('production preserves complete routes, homepage, domain, and required assets', async (t) => {
+test('production publishes complete routes, homepage, domain, and required assets', async (t) => {
   const output = await buildTemporary(t, '/');
   assert.equal(await readFile(path.join(output, 'index.html'), 'utf8'),
     await readFile(path.join(root, 'index.html'), 'utf8'));
   for (const route of routes) {
-    const published = await readFile(path.join(root, 'public', `${route}.html`), 'utf8');
-    assert.equal(await readFile(path.join(output, `${route}.html`), 'utf8'), published);
+    const published = await readFile(path.join(output, `${route}.html`), 'utf8');
     assert.equal(await readFile(path.join(output, route, 'index.html'), 'utf8'), published);
-    assert.match(published, /<div id="root">/);
+    assert.match(published, /<main id="main"[\s\S]*<h1/);
   }
   for (const relative of [
     'CNAME', '.nojekyll', '.well-known/security.txt', '404.html', 'feed.xml',
     'sitemap.xml', 'robots.txt', 'BingSiteAuth.xml', 'portfolio.css', 'site.js',
     'chess.js', 'vendor/chess.mjs', 'contribution-calendar.mjs',
-    'assets/index-BxapVFDQ.js', 'assets/index-D9PNUije.css', 'media/og.jpg',
+    'pages.css', 'page.js', 'llms.txt', 'llms-full.txt', 'media/og.jpg',
   ]) await access(path.join(output, relative));
 });
 
@@ -75,7 +74,7 @@ test('preview rewrites homepage assets, keeps canonical metadata, and sends arti
   }
 });
 
-test('every preview HTML page is noindex and preserved routes redirect without legacy hydration', async (t) => {
+test('every preview HTML page is noindex and inner routes redirect to production', async (t) => {
   const output = await buildTemporary(t, '/pr-preview/pr-27/');
   for (const filename of await htmlFiles(output)) {
     const html = await readFile(filename, 'utf8');
@@ -90,6 +89,4 @@ test('every preview HTML page is noindex and preserved routes redirect without l
       assert.doesNotMatch(html, /<script\b/i);
     }
   }
-  assert.equal(await readFile(path.join(output, 'assets/index-BxapVFDQ.js'), 'utf8'),
-    await readFile(path.join(root, 'public/assets/index-BxapVFDQ.js'), 'utf8'));
 });

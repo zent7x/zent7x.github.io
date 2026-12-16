@@ -24,11 +24,12 @@ also has its own complete HTML at the original URLs.
   and a system Cairo library; it is not needed for builds or deployment.
   With Homebrew Cairo on macOS, run
   `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib python3 scripts/generate-social-card.py`.
-- Published article titles, images, BlogPosting/breadcrumb data, and canonical
-  URLs are preserved from production. Legal and 404 pages retain noindex.
-- `public/sitemap.xml` lists the canonical homepage, archive, four articles and
-  the independently hosted terminal-fenster project. Change `lastmod` only when
-  that page's content changes. `robots.txt` advertises the sitemap.
+- Every other page is rendered by `scripts/pages.mjs` from `content/posts.mjs`
+  and `content/projects.mjs`: articles, the archive, `/projects`, legal pages,
+  the 404 page, `feed.xml`, `sitemap.xml`, `llms.txt` and `llms-full.txt`.
+  Legal and 404 pages keep noindex.
+- Bump a post's `modified`, or `homeModified`/`projectsModified` in
+  `scripts/pages.mjs`, only when that page's content changes.
 - Preview output receives noindex and is excluded from the production sitemap.
 
 ## Validation
@@ -39,7 +40,7 @@ route output, and preview behavior. `npm run build` produces `dist/` without
 client rendering or external APIs being needed for the page content.
 
 After publishing, check the homepage, `/sitemap.xml`, `/robots.txt`, the share
-image, the four article URLs, and their canonical tags. Search engines decide
+image, the article URLs, and their canonical tags. Search engines decide
 when to recrawl and how to display results; these changes do not guarantee a
 particular ranking. Search Console inspection/submission is a separate account
 operation and is not part of the build.
@@ -79,8 +80,8 @@ After deploying the homepage changes:
 Google's AI Overviews and AI Mode use the same SEO foundations. An eligible
 supporting page must be indexed and allowed to display a snippet. AI Overviews
 do not appear for every query; there is no special AI schema or text file that
-forces an answer. The existing `llms.txt` is optional and is not a Google
-Search requirement. Other assistants must be checked separately; this work
+forces an answer. `llms.txt` and `llms-full.txt` are optional conveniences for other
+assistants and are not a Google Search requirement. Other assistants must be checked separately; this work
 does not control their model knowledge or generated responses.
 
 ## References

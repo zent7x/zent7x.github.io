@@ -1,18 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { buildSite } from "../scripts/build.mjs";
+import { posts } from "../content/posts.mjs";
+import { projects } from "../content/projects.mjs";
 
-const root = new URL("../", import.meta.url);
+const temporary = await mkdtemp(path.join(os.tmpdir(), "zentex-seo-"));
+test.after(() => rm(temporary, { recursive: true, force: true }));
+await buildSite({ output: path.join(temporary, "dist"), basePath: "/" });
+const root = pathToFileURL(`${path.join(temporary, "dist")}/`);
 const origin = "https://zent7x.com";
-const articles = [
-  "instagram-is-ruining-your-relationship",
-  "arriving-too-early",
-  "authorized-means-written",
-  "chromium-in-the-terminal",
-  "pack-the-repo-not-the-prompt",
-  "zero-prompt-logging",
-];
-const routes = ["blog", "privacy", "terms", ...articles.map((slug) => `blog/${slug}`)];
+const articles = posts.map((post) => post.slug);
+const routes = ["blog", "projects", "privacy", "terms", ...articles.map((slug) => `blog/${slug}`)];
 
 function decode(value = "") {
   return value.replace(/&(#x[\da-f]+|#\d+|amp|quot|apos|lt|gt);/gi, (_, entity) => {
@@ -85,7 +87,7 @@ function robots(p) {
 async function localImage(url) {
   const parsed = new URL(url);
   assert.equal(parsed.origin, origin, "Social images are served from the published site");
-  const data = await readFile(new URL(`public${parsed.pathname}`, root));
+  const data = await readFile(new URL(parsed.pathname.slice(1), root));
   assert.ok(data.length > 0, `${url} exists in the deployment source`);
   return data;
 }
@@ -145,7 +147,7 @@ test("all preserved pages keep static metadata, article content, and indexing in
   const homeLinks = new Set(tags(home.html, "a").filter((tag) => tag.href)
     .map((tag) => new URL(tag.href, `${origin}/`).href));
   for (const route of routes) {
-    const p = await page(`public/${route}.html`);
+    const p = await page(`${route}.html`);
     const url = `${origin}/${route}`;
     canonical(p, url);
     assert.ok(!titles.has(p.title), `${route} has a distinct title`);
@@ -167,16 +169,16 @@ test("all preserved pages keep static metadata, article content, and indexing in
     assert.ok(Number.isFinite(Date.parse(post.datePublished)), `${route} has a valid publication date`);
     assert.ok(Number.isFinite(Date.parse(post.dateModified)), `${route} has a valid modification date`);
   }
-  const notFound = await page("public/404.html");
+  const notFound = await page("404.html");
   assert.ok(robots(notFound).includes("noindex"), "The 404 page cannot enter search results");
   assert.equal(notFound.canonicals.length, 0, "The 404 page does not canonicalize errors to the homepage");
 });
 
 test("robots and sitemap expose canonical content without inventing modification dates", async () => {
-  const robotsText = await readFile(new URL("public/robots.txt", root), "utf8");
+  const robotsText = await readFile(new URL("robots.txt", root), "utf8");
   assert.match(robotsText, /^Sitemap:\s*https:\/\/zent7x\.com\/sitemap\.xml\s*$/mi);
   assert.doesNotMatch(robotsText, /^Disallow:\s*\/\s*$/mi, "The site is not globally blocked");
-  const sitemap = await readFile(new URL("public/sitemap.xml", root), "utf8");
+  const sitemap = await readFile(new URL("sitemap.xml", root), "utf8");
   const entries = [...sitemap.matchAll(/<url\b[^>]*>([\s\S]*?)<\/url>/g)].map((match) => ({
     url: decode(match[1].match(/<loc>([\s\S]*?)<\/loc>/)?.[1]?.trim()),
     modified: match[1].match(/<lastmod>([\s\S]*?)<\/lastmod>/)?.[1]?.trim(),
@@ -197,11 +199,45 @@ test("robots and sitemap expose canonical content without inventing modification
     const url = `${origin}/blog/${slug}`;
     const entry = byUrl.get(url);
     assert.ok(entry, `${slug} remains discoverable`);
-    const p = await page(`public/blog/${slug}.html`);
+    const p = await page(`blog/${slug}.html`);
     const post = nodesOfType(p.schema, "BlogPosting").find((node) => node.url === url);
     assert.equal(entry.modified?.slice(0, 10), post.dateModified.slice(0, 10), `${slug} retains its actual content modification date`);
   }
   for (const route of ["privacy", "terms", "404.html"]) {
     assert.equal(byUrl.has(`${origin}/${route}`), false, `${route} is excluded because it is noindex`);
   }
+});
+
+test("inner pages are static, share the site styles, and leave no unrendered markup", async () => {
+  for (const route of [...routes, "404"]) {
+    const p = await page(`${route}.html`);
+    assert.match(p.html, /href="\/portfolio\.css"/);
+    const body = p.html.match(/<main\b[\s\S]*<\/main>/)[0];
+    assert.doesNotMatch(body, /`|\]\(|>## /, `${route} has no raw Markdown`);
+    for (const tag of [...tags(p.html, "a"), ...tags(p.html, "img"), ...tags(p.html, "script"), ...tags(p.html, "link")]) {
+      const target = tag.href ?? tag.src;
+      // Project sites under this domain are deployed from their own repositories.
+      if (!target?.startsWith("/") || /^\/(terminal-fenster|codemap|tally)\//.test(target)) continue;
+      const pathname = target.split("#")[0].slice(1);
+      const file = pathname === "" ? "index.html" : path.extname(pathname) ? pathname : `${pathname}.html`;
+      await readFile(new URL(file, root));
+    }
+  }
+});
+
+test("assistants get the same facts and every article as plain text", async () => {
+  const llms = await readFile(new URL("llms.txt", root), "utf8");
+  const full = await readFile(new URL("llms-full.txt", root), "utf8");
+  const projectsPage = await page("projects.html");
+  for (const text of [llms, full]) {
+    for (const fact of ["Adeeb Bashir", "zentex", "zent7x", "Kashmir, India", "warm.run", "routing.run"]) assert.ok(text.includes(fact), fact);
+    for (const project of projects) assert.ok(text.includes(`https://github.com/zent7x/${project.id}`));
+  }
+  for (const post of posts) {
+    assert.ok(llms.includes(`${origin}/blog/${post.slug}`));
+    assert.ok(full.includes(post.body.at(-1).slice(0, 60)));
+  }
+  assert.doesNotMatch(full, /\]\(\//, "Links in the text export are absolute");
+  assert.equal(nodesOfType(projectsPage.schema, "SoftwareSourceCode").length, projects.length);
+  for (const project of projects) assert.match(projectsPage.html, new RegExp(`id="${project.id}"`));
 });

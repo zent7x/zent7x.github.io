@@ -15,7 +15,7 @@ and `site.js`. It has About, Work, Writing, and Elsewhere views with hash-based
 navigation above the content. All content remains visible without JavaScript.
 The theme choice persists locally; the header search button, Cmd/Ctrl+K, or
 “Find something” opens the command palette. The homepage includes the latest
-article and inline brand links with theme-aware colors. Seven original project
+article and inline brand links with theme-aware colors. Eight original project
 marks form the second SVG set in `public/logos/v2/`, shared by About and Work.
 See [the logo notes](public/logos/v2/README.md) for the palette and asset layout.
 Search includes project names, article titles, and their descriptions, and opens
@@ -38,10 +38,9 @@ uses its official Steam app icon, and [Balatro](https://www.playbalatro.com/favi
 uses the official website icon. The monochrome [TypeScript mark](https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/typescript.svg)
 also comes from Simple Icons. Brand marks belong to their respective owners.
 
-Published articles and legal pages are retained from the current production
-site. See [PRODUCTION-ROUTES.md](PRODUCTION-ROUTES.md) for their provenance and
-refresh process. The build copies assets and materializes directory indexes for
-those routes so they work on ordinary static hosts.
+Articles, projects, legal pages, the feed, the sitemap and the `llms.txt` files
+are generated as static HTML from `content/`. See [CONTENT.md](CONTENT.md) for
+the routes and how to add an article.
 
 The domain is `zent7x.com`. Pushing `main` runs tests and the static build,
 then publishes `dist/` to the `gh-pages` branch through the existing deployment
@@ -51,7 +50,7 @@ for history and are not part of the active static build.
 
 PR previews support `BASE_PATH=/pr-preview/pr-N/`. They preview the homepage,
 its navigation and interactions; writing and legal links open the production
-pages because their preserved JavaScript assumes the site root. Preview HTML
+pages because those pages use root-relative URLs. Preview HTML
 is marked `noindex`, and preview output omits CNAME.
 
 Homepage SEO includes a descriptive title, canonical URL, Open Graph/Twitter

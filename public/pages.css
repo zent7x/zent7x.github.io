@@ -1,0 +1,61 @@
+/* Inner pages: articles, archive, projects, legal. Tokens come from portfolio.css. */
+@font-face {
+  font-family: "Geist Mono";
+  src: url("assets/geist-mono-latin-400-normal-DTRLJnHl.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root { --mono: "Geist Mono", ui-monospace, monospace; }
+code { font-family: var(--mono); font-size: .86em; color: var(--fg); background: var(--panel-raised); padding: .12em .35em; border-radius: 4px; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+pre { margin: 0; padding: .8rem 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; }
+pre:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+pre code { padding: 0; background: none; font-size: .8125rem; line-height: 1.7; overflow-wrap: normal; }
+
+.post-head { margin-bottom: 2.25rem; }
+.post-head h1 { font-size: 1.75rem; font-weight: 600; line-height: 1.3; letter-spacing: -.025em; margin: 0 0 .75rem; text-wrap: balance; }
+.post-meta { display: flex; flex-wrap: wrap; gap: .2rem 1rem; color: var(--faint); font-size: .8125rem; }
+.post-meta a { color: var(--soft); }
+.post-meta a:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+
+.prose { color: var(--soft); font-size: 1.0625rem; line-height: 1.8; letter-spacing: -.008em; }
+.prose > * + * { margin-top: 1.35rem; }
+.prose h2 { color: var(--fg); font-size: 1.1875rem; font-weight: 600; line-height: 1.4; letter-spacing: -.015em; margin-top: 2.5rem; text-wrap: balance; }
+.prose h2 + p { margin-top: .75rem; }
+.prose img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.prose a, .post-reply a, .page-more a, .post-related a, .project-entry__links a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--faint); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prose a:hover, .post-reply a:hover, .page-more a:hover, .post-related a:hover, .project-entry__links a:hover { text-decoration-color: var(--fg); }
+
+.post-related { margin-top: 3rem; font-size: .9375rem; }
+.post-related h2 { margin-bottom: .6rem; color: var(--faint); font-size: .8125rem; font-weight: 400; }
+.post-related li + li { margin-top: .35rem; }
+.post-nav { display: flex; justify-content: space-between; gap: 2rem; margin-top: 2.25rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.post-nav a { display: flex; flex-direction: column; gap: .2rem; max-width: 48%; }
+.post-nav span { color: var(--faint); font-size: .75rem; }
+.post-nav strong { font-size: .9375rem; font-weight: 500; line-height: 1.45; }
+.post-nav a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.post-nav__older { margin-left: auto; text-align: right; }
+.post-reply, .page-more { margin-top: 1.75rem; color: var(--faint); font-size: .8125rem; }
+
+.writing-list a { align-items: start; }
+.writing-list time { line-height: 1.8; white-space: nowrap; }
+
+.project-list { margin-top: 2rem; }
+.project-entry { padding: 1.75rem 0; border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; line-height: 1.7; }
+.project-entry p + p { margin-top: .75rem; }
+.project-entry__head { display: flex; align-items: center; gap: .65rem; margin-bottom: .5rem; }
+.project-entry__head .mark-v2 { color: var(--brand); }
+.project-entry__head h2 { color: var(--fg); font-size: 1.125rem; font-weight: 600; letter-spacing: -.01em; }
+.project-entry__lang { margin-left: auto; color: var(--faint); font-size: .75rem; }
+.project-entry .project-entry__lead { color: var(--fg); font-size: 1rem; }
+.project-entry pre { margin-top: 1.1rem; }
+.project-entry .project-entry__note { margin-top: .4rem; color: var(--faint); font-size: .75rem; }
+.project-entry .project-entry__links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: 1rem; font-size: .875rem; }
+
+@media (min-width: 621px) {
+  .prose code { white-space: nowrap; }
+}
+@media (max-width: 620px) {
+  .post-head h1 { font-size: 1.5rem; }
+  .prose { font-size: 1rem; }
+}
