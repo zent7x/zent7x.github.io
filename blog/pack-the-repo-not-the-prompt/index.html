@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VSmtB4eOmA2GEWxtVCAtAY2auHNH/M9b13ZNvU0nNyg='; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Pack the repo, not the prompt · Adeeb Bashir</title>
-  <meta name="description" content="grasp indexes a codebase too big for one window, then packs only the source that belongs in the prompt." />
+  <meta name="description" content="How grasp found React's hook implementation when a search for the same words put an ESLint test first." />
   <meta name="author" content="Adeeb Bashir" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="zentex" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Pack the repo, not the prompt · Adeeb Bashir" />
-  <meta property="og:description" content="grasp indexes a codebase too big for one window, then packs only the source that belongs in the prompt." />
+  <meta property="og:description" content="How grasp found React's hook implementation when a search for the same words put an ESLint test first." />
   <meta property="og:url" content="https://zent7x.com/blog/pack-the-repo-not-the-prompt" />
   <meta property="og:image" content="https://zent7x.com/media/og-pack-the-repo-not-the-prompt.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -25,17 +25,17 @@
   <meta name="twitter:site" content="@zent7x" />
   <meta name="twitter:creator" content="@zent7x" />
   <meta name="twitter:title" content="Pack the repo, not the prompt · Adeeb Bashir" />
-  <meta name="twitter:description" content="grasp indexes a codebase too big for one window, then packs only the source that belongs in the prompt." />
+  <meta name="twitter:description" content="How grasp found React's hook implementation when a search for the same words put an ESLint test first." />
   <meta name="twitter:image" content="https://zent7x.com/media/og-pack-the-repo-not-the-prompt.jpg" />
   <meta property="article:published_time" content="2026-09-20" />
-  <meta property="article:modified_time" content="2026-12-16" />
+  <meta property="article:modified_time" content="2026-12-23" />
   <meta property="article:author" content="https://zent7x.com/" />
   <link rel="alternate" type="application/rss+xml" title="zentex · Writing" href="https://zent7x.com/feed.xml" />
   <link rel="preload" href="/assets/geist-sans-latin-400-normal-gapTbOY8.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="icon" href="/favicon-256.png" type="image/png" sizes="256x256" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://zent7x.com/blog/pack-the-repo-not-the-prompt#post","headline":"Pack the repo, not the prompt","description":"grasp indexes a codebase too big for one window, then packs only the source that belongs in the prompt.","url":"https://zent7x.com/blog/pack-the-repo-not-the-prompt","datePublished":"2026-09-20","dateModified":"2026-12-16","author":{"@type":"Person","@id":"https://zent7x.com/#person","name":"Adeeb Bashir","alternateName":["zentex","zent7x"],"url":"https://zent7x.com/","jobTitle":"Founder and security researcher","sameAs":["https://github.com/zent7x","https://x.com/zent7x","https://www.linkedin.com/in/adeeb-ahmad-555131340/"]},"publisher":{"@id":"https://zent7x.com/#person"},"image":"https://zent7x.com/media/og-pack-the-repo-not-the-prompt.jpg","mainEntityOfPage":"https://zent7x.com/blog/pack-the-repo-not-the-prompt","isPartOf":{"@type":"Blog","@id":"https://zent7x.com/blog#blog","name":"zentex · Writing","url":"https://zent7x.com/blog"},"inLanguage":"en","wordCount":924},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"zentex","item":"https://zent7x.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://zent7x.com/blog"},{"@type":"ListItem","position":3,"name":"Pack the repo, not the prompt","item":"https://zent7x.com/blog/pack-the-repo-not-the-prompt"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://zent7x.com/blog/pack-the-repo-not-the-prompt#post","headline":"Pack the repo, not the prompt","description":"How grasp found React's hook implementation when a search for the same words put an ESLint test first.","url":"https://zent7x.com/blog/pack-the-repo-not-the-prompt","datePublished":"2026-09-20","dateModified":"2026-12-23","author":{"@type":"Person","@id":"https://zent7x.com/#person","name":"Adeeb Bashir","alternateName":["zentex","zent7x"],"url":"https://zent7x.com/","jobTitle":"Founder and security researcher","sameAs":["https://github.com/zent7x","https://x.com/zent7x","https://www.linkedin.com/in/adeeb-ahmad-555131340/"]},"publisher":{"@id":"https://zent7x.com/#person"},"image":"https://zent7x.com/media/og-pack-the-repo-not-the-prompt.jpg","mainEntityOfPage":"https://zent7x.com/blog/pack-the-repo-not-the-prompt","isPartOf":{"@type":"Blog","@id":"https://zent7x.com/blog#blog","name":"zentex · Writing","url":"https://zent7x.com/blog"},"inLanguage":"en","wordCount":578},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"zentex","item":"https://zent7x.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://zent7x.com/blog"},{"@type":"ListItem","position":3,"name":"Pack the repo, not the prompt","item":"https://zent7x.com/blog/pack-the-repo-not-the-prompt"}]}]}</script>
   <script>try{if(localStorage.getItem('zentex-theme')==='light')document.documentElement.classList.add('site-white')}catch(_){}</script>
   <link rel="stylesheet" href="/portfolio.css" />
   <link rel="stylesheet" href="/pages.css" />
@@ -66,28 +66,26 @@
       <article class="post">
         <header class="post-head">
           <h1>Pack the repo, not the prompt</h1>
-          <p class="post-meta"><span>By <a href="/" rel="author">Adeeb Bashir</a></span><time datetime="2026-09-20">September 20, 2026</time><span>4 min read</span></p>
+          <p class="post-meta"><span>By <a href="/" rel="author">Adeeb Bashir</a></span><time datetime="2026-09-20">September 20, 2026</time><span>3 min read</span></p>
         </header>
         <div class="prose">
-<p>Real repositories do not fit in a context window. Everyone who has pasted half a monorepo into a chat already knows this. The usual responses are worse than the problem: dump more files, raise the window, or hope the model guesses the right path. I got tired of that, so I wrote a local indexer that walks the tree once and only packs what the task needs.</p>
-<h2>The window is not the repo</h2>
-<p>A 128k window is a billing feature. It is not a map of the code. Even when the window is huge, stuffing it full of tests, snapshots, generated fixtures, and three copies of the same helper does not make the model more oriented. It makes the relevant function sit in the middle of noise. Agents fail in boring ways here. They edit the test that mentioned the symbol instead of the implementation. They miss the import graph. They hallucinate a file that would have been obvious if the outline had been in the prompt instead of a random grep.</p>
-<p>Hand-picking files does not scale past a few thousand lines. You do it for an afternoon and then you start skipping the boring packages, which is exactly where the bug is. I wanted something I could point at a tree I do not already hold in my head.</p>
-<h2>Index once</h2>
-<p><a href="https://github.com/zent7x/grasp" target="_blank" rel="noopener">grasp</a> walks the repo, honors <code>.gitignore</code>, skips binaries, and builds an index: symbols, imports, an import graph, chunked source, a BM25 text index. It writes <code>.grasp/index.json</code>. That is the whole trick. Run <code>grasp index</code> after significant changes. Nothing watches the tree live, on purpose. A silent reindex in the middle of a refactor is a good way to search yesterday's names.</p>
-<p>I pointed it at <code>facebook/react</code> while building it: 7,226 files, 88,854 chunks, indexed in about fifteen seconds on a laptop. That number is a calibration, not a benchmark claim for your machine. It is enough to know this is not a toy that only works on the blog's own repo.</p>
-<p>Zero runtime dependencies. Node's own <code>fs</code>, <code>path</code>, and <code>crypto</code>. You can <code>npm i -g github:zent7x/grasp</code> or <code>npx github:zent7x/grasp index</code> from inside the repository you want it to understand. CLI for your shell, or an MCP server over stdio when an editor or an agent needs the same context on demand.</p>
-<h2>Ask, then pack</h2>
-<p><code>grasp ask</code> ranks chunks against a task and prints <code>path:Lstart-Lend [symbol] score</code>. The score is BM25, boosted when a query term matches a symbol name, boosted again when a top hit is graph-adjacent to another top hit. That last part matters. A function is rarely the whole story. The caller two files over is usually the reason you asked.</p>
-<p><code>grasp pack</code> is the thing I actually paste. Same ranking, but the output is a Markdown bundle of real source, packed greedily up to a token budget. <code>--budget 8000 --out context.md</code> is a typical invocation. Drop <code>--out</code> and it prints. This is what <code>grasp_pack</code> returns over MCP. It is not a summary. Summaries are how you lose the line that had the bug. It is the source, truncated by relevance instead of by hope.</p>
-<p><code>grasp outline</code> is the other door. A compact, directory-grouped symbol tree. Every function, class, and const it found, with line ranges, no bodies. When I do not know what to ask yet, I read the outline first. Asking a vague question of a 7,000-file tree is how you get a vague pack.</p>
-<h2>Noise is the default</h2>
-<p>Test, fixture, snapshot, and example files are demoted unless you pass <code>--tests</code>. Otherwise the pack fills with the files that mention the words most often, which in a healthy repo is the test suite. The implementation then ranks under the noise, and the agent 'helps' by rewriting an assertion. I would rather miss a test name than miss <code>src/</code>. You can turn the demotion off when the task is the tests. The default is the opposite of dump-everything, because dump-everything is how we got here.</p>
-<p>There is a TUI if you want to poke the index with your hands: <code>grasp tui</code>. Type a query, open a chunk, pack the top results, quit. Color on a TTY, <code>NO_COLOR=1</code> when you do not want it. I use the CLI more than the TUI. The TUI is for the days when I do not yet know the name of the thing I am hunting.</p>
-<h2>Local, on purpose</h2>
-<p>grasp runs on your machine. The index is a file in the repo's working tree, not a cloud. That is the same reason <a href="https://github.com/zent7x/tally" target="_blank" rel="noopener">tally</a> is one HTML file and <a href="https://github.com/zent7x/cogrep" target="_blank" rel="noopener">cogrep</a> does not phone home. I do not want a third party holding a map of a private codebase so an agent can be slightly more helpful. If the job is 'give the model the right source', the right source can be selected offline.</p>
-<p>This pairs with <a href="https://routing.run" target="_blank" rel="noopener">routing.run</a> more than it looks. One tool decides what text leaves your disk. The other refuses to keep that text once it is in flight. I do not want a world where we carefully pack a prompt and then a router writes it down. Pack the repo. Forget the prompt. The rest is models, and models are a commodity.</p>
-<p>If you want the commands, they are in the <a href="https://github.com/zent7x/grasp" target="_blank" rel="noopener">README</a>. If you want the position, it is this. Do not throw the tree at the window. Build a map, ask a question, pack only what the question needs. Then go write the patch. The agent can come along. It does not get to eat the whole company to do it.</p>
+<p>Where does React handle a dispatch from <code>useReducer</code>? I tried searching the React repo for <code>useReducer dispatch action reducer hook</code>. With every file weighted equally, the top result was a test for an ESLint rule.</p>
+<p>That test is useful if you're working on the linter. I wanted the code that runs when you call dispatch, and I wanted to give it to a coding agent without choosing every file by hand. That's the problem I wrote <a href="https://github.com/zent7x/grasp" target="_blank" rel="noopener">grasp</a> to solve.</p>
+<h2>What the search picks up</h2>
+<p>I ran <code>grasp index</code> on a checkout of <code>facebook/react</code> on my laptop. It took about fifteen seconds to split 7,226 files into 88,854 chunks. The index lives in <code>.grasp/index.json</code>. It respects <code>.gitignore</code> and skips binaries. You'll need to run the command again after a big change because there's no background watcher.</p>
+<p>Now try <code>grasp ask &quot;useReducer dispatch action reducer hook&quot; --top 3</code>. On that checkout, the first two hits were both in <code>ReactFiberHooks.js</code>. Add <code>--tests</code> to the same command and the ESLint test comes out on top.</p>
+<p>The difference is a multiplier. By default, a match in a test, fixture, snapshot or example gets a fifth of its usual score. I still want to see those files when they're a good match. And when I'm trying to find a test that reproduces a bug, I can give them their full weight again.</p>
+<p>Most of the score comes from BM25, which gives more weight to search terms that are rare in the index. A match in a function name earns extra points. Two high-ranking files also get a boost if one imports the other.</p>
+<p>There's a catch here. A file has to match some part of the query before any of that helps. Searching for <code>useState</code> can miss code that calls it <code>mountState</code> internally. When I don't know the names yet, <code>grasp outline</code> gives me a list of symbols and line ranges grouped by directory.</p>
+<h2>What fits in 600 tokens?</h2>
+<p>Here's a small example from the same React checkout.</p>
+<p><code>grasp pack &quot;hydration mismatch error during server render&quot; --budget 600</code></p>
+<p>That gave me three chunks from two files, about 590 tokens of source. One was the definition of <code>HydrationMismatchException</code> in <code>ReactFiberHydrationContext.js</code>. You can read the error message right there, including the bit where React tells you that seeing this particular exception means there's a bug in React itself.</p>
+<p><code>pack</code> reads the matching lines from disk in score order and stops at the first chunk that won't fit. The budget is an estimate for the source alone, so leave a little room for the filenames and Markdown. For a larger task I use <code>--budget 8000 --out context.md</code> so I can read through the file before pasting it.</p>
+<p>I use the CLI most days. For a first look around a repo, <code>grasp tui</code> lets you open a result by number and read the code without leaving the search. Set <code>NO_COLOR=1</code> for plain output. Editors can call <code>grasp_pack</code> through the same tool's MCP server over stdio.</p>
+<h2>Running it locally</h2>
+<p>With Node 18 or newer, install grasp with <code>npm i -g github:zent7x/grasp</code> or try <code>npx github:zent7x/grasp index</code> from your repo. There are no runtime dependencies. The <a href="https://github.com/zent7x/grasp" target="_blank" rel="noopener">README</a> has the example output and the MCP setup.</p>
+<p>Like <a href="https://github.com/zent7x/tally" target="_blank" rel="noopener">tally</a> and <a href="https://github.com/zent7x/cogrep" target="_blank" rel="noopener">cogrep</a>, grasp runs locally. I can search a private repo offline, then read the pack before I decide whether to share any of it. Even when I use <a href="https://routing.run" target="_blank" rel="noopener">routing.run</a>, where I don't log prompts, the model provider receives every line I paste.</p>
         </div>
       </article>
       <aside class="post-related" aria-label="Related">

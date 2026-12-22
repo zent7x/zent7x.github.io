@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VSmtB4eOmA2GEWxtVCAtAY2auHNH/M9b13ZNvU0nNyg='; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Zero prompt logging is the product · Adeeb Bashir</title>
-  <meta name="description" content="The router in the middle sees everything. routing.run is built on the idea that it should remember nothing." />
+  <meta name="description" content="What I can tell you about a surprisingly expensive request on routing.run, and why I can't replay it." />
   <meta name="author" content="Adeeb Bashir" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="zentex" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Zero prompt logging is the product · Adeeb Bashir" />
-  <meta property="og:description" content="The router in the middle sees everything. routing.run is built on the idea that it should remember nothing." />
+  <meta property="og:description" content="What I can tell you about a surprisingly expensive request on routing.run, and why I can't replay it." />
   <meta property="og:url" content="https://zent7x.com/blog/zero-prompt-logging" />
   <meta property="og:image" content="https://zent7x.com/media/og-zero-prompt-logging.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -25,17 +25,17 @@
   <meta name="twitter:site" content="@zent7x" />
   <meta name="twitter:creator" content="@zent7x" />
   <meta name="twitter:title" content="Zero prompt logging is the product · Adeeb Bashir" />
-  <meta name="twitter:description" content="The router in the middle sees everything. routing.run is built on the idea that it should remember nothing." />
+  <meta name="twitter:description" content="What I can tell you about a surprisingly expensive request on routing.run, and why I can't replay it." />
   <meta name="twitter:image" content="https://zent7x.com/media/og-zero-prompt-logging.jpg" />
   <meta property="article:published_time" content="2026-07-05" />
-  <meta property="article:modified_time" content="2026-09-20" />
+  <meta property="article:modified_time" content="2026-12-23" />
   <meta property="article:author" content="https://zent7x.com/" />
   <link rel="alternate" type="application/rss+xml" title="zentex · Writing" href="https://zent7x.com/feed.xml" />
   <link rel="preload" href="/assets/geist-sans-latin-400-normal-gapTbOY8.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="icon" href="/favicon-256.png" type="image/png" sizes="256x256" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://zent7x.com/blog/zero-prompt-logging#post","headline":"Zero prompt logging is the product","description":"The router in the middle sees everything. routing.run is built on the idea that it should remember nothing.","url":"https://zent7x.com/blog/zero-prompt-logging","datePublished":"2026-07-05","dateModified":"2026-09-20","author":{"@type":"Person","@id":"https://zent7x.com/#person","name":"Adeeb Bashir","alternateName":["zentex","zent7x"],"url":"https://zent7x.com/","jobTitle":"Founder and security researcher","sameAs":["https://github.com/zent7x","https://x.com/zent7x","https://www.linkedin.com/in/adeeb-ahmad-555131340/"]},"publisher":{"@id":"https://zent7x.com/#person"},"image":"https://zent7x.com/media/og-zero-prompt-logging.jpg","mainEntityOfPage":"https://zent7x.com/blog/zero-prompt-logging","isPartOf":{"@type":"Blog","@id":"https://zent7x.com/blog#blog","name":"zentex · Writing","url":"https://zent7x.com/blog"},"inLanguage":"en","wordCount":826},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"zentex","item":"https://zent7x.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://zent7x.com/blog"},{"@type":"ListItem","position":3,"name":"Zero prompt logging is the product","item":"https://zent7x.com/blog/zero-prompt-logging"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://zent7x.com/blog/zero-prompt-logging#post","headline":"Zero prompt logging is the product","description":"What I can tell you about a surprisingly expensive request on routing.run, and why I can't replay it.","url":"https://zent7x.com/blog/zero-prompt-logging","datePublished":"2026-07-05","dateModified":"2026-12-23","author":{"@type":"Person","@id":"https://zent7x.com/#person","name":"Adeeb Bashir","alternateName":["zentex","zent7x"],"url":"https://zent7x.com/","jobTitle":"Founder and security researcher","sameAs":["https://github.com/zent7x","https://x.com/zent7x","https://www.linkedin.com/in/adeeb-ahmad-555131340/"]},"publisher":{"@id":"https://zent7x.com/#person"},"image":"https://zent7x.com/media/og-zero-prompt-logging.jpg","mainEntityOfPage":"https://zent7x.com/blog/zero-prompt-logging","isPartOf":{"@type":"Blog","@id":"https://zent7x.com/blog#blog","name":"zentex · Writing","url":"https://zent7x.com/blog"},"inLanguage":"en","wordCount":434},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"zentex","item":"https://zent7x.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://zent7x.com/blog"},{"@type":"ListItem","position":3,"name":"Zero prompt logging is the product","item":"https://zent7x.com/blog/zero-prompt-logging"}]}]}</script>
   <script>try{if(localStorage.getItem('zentex-theme')==='light')document.documentElement.classList.add('site-white')}catch(_){}</script>
   <link rel="stylesheet" href="/portfolio.css" />
   <link rel="stylesheet" href="/pages.css" />
@@ -66,25 +66,20 @@
       <article class="post">
         <header class="post-head">
           <h1>Zero prompt logging is the product</h1>
-          <p class="post-meta"><span>By <a href="/" rel="author">Adeeb Bashir</a></span><time datetime="2026-07-05">July 5, 2026</time><span>4 min read</span></p>
+          <p class="post-meta"><span>By <a href="/" rel="author">Adeeb Bashir</a></span><time datetime="2026-07-05">July 5, 2026</time><span>2 min read</span></p>
         </header>
         <div class="prose">
-<p>An LLM router sits in the most sensitive spot of the whole stack. Every prompt, every system message, and every tool result passes through it. Most providers treat that stream as an asset to mine. I think the mining is the bug.</p>
-<h2>The most sensitive hop</h2>
-<p>Once you put a router in front of more than one model, you have built a place that sees everything. The user prompt. The system prompt you did not want a vendor to keep. The tool result that contains a customer record. The stack trace from an internal admin. There is no version of this job that sees less. The only decision is whether that stream becomes a dataset.</p>
-<p>Vendors have a story for why it should. They will improve the model. They will debug your latency. They will train a classifier that catches abuse. Some of that is real operations. Most of it is a business model that needs your context more than you need their model. The model is replaceable. The context is not.</p>
-<h2>What routing.run actually does</h2>
-<p><a href="https://routing.run" target="_blank" rel="noopener">routing.run</a> is OpenAI compatible on the outside. You change a base URL and an API key. The tools you already have keep talking the same protocol. Inside, the request is routed to a healthy upstream, usage is recorded without the body, and the prompt is dropped. There is no prompt store to breach, subpoena, or train on, because the store does not exist.</p>
-<p>That sentence is doing a lot of work, so I will be exact. Request content is processed so it can reach the selected provider. The provider still sees the prompt. I cannot unsee a model API. What I will not do is keep a second copy in my own logs, my own analytics warehouse, or a 'help us improve' bucket that is really a corpus. Usage logs hold the operational minimum: model, provider, tokens, latency, billing, and the security signals you need to keep the service up. Not the text.</p>
-<p>The core is published under AGPL-3.0 for the same reason. A privacy claim you cannot inspect is just marketing. If you want to know how routing, usage, and provider selection actually work, read the code. I would rather be argued with about an implementation than believed about a landing page.</p>
-<h2>Commodity models, scarce context</h2>
-<p>The models themselves are a commodity now. They get cheaper and better every quarter no matter what I do. A new name lands, a new context window lands, a new price lands. If your product is 'we picked the right model', you are in a race you will lose on a press cycle. If your product is 'we will not keep your prompts', the race is different. You can change the upstream without changing the contract.</p>
-<p>Failover is part of that contract. Providers go unhealthy. Streaming requests can only fail over before any response content has been shown to the client, otherwise you have forked a completion in front of the user. Ordered provider chains and circuit breakers exist so the router can move eligible work. They do not exist so I can justify keeping bodies around 'in case we need to replay'. Replay of a prompt is a storage decision. I declined it.</p>
-<h2>How to tell if a router is lying</h2>
-<p>Ask where the bodies go. If the answer is a dashboard with a search box, they are logging prompts. If the answer is 'we anonymize', ask what is left after anonymization, who can reverse it, and how long it lives. If the answer is 'we need it to improve quality', that is their business, not yours. If the answer is a privacy policy that takes four screens to say maybe, it is a maybe.</p>
-<p>I built <a href="https://routing.run" target="_blank" rel="noopener">routing.run</a> because I was tired of that conversation. Zero prompt logging is not a setting buried next to a cookie banner. It is the product. If a vendor needs your prompts to improve the model, that is their business, not yours. The FAQ on this site says the same thing in one line, and I will keep saying it until the default in this industry is forgetfulness rather than retention.</p>
-<p>Billing is the other place bodies sneak back in. A usage line needs tokens, a model id, and a timestamp. It does not need the prompt. If a billing export contains customer text, the router is logging, whatever the privacy page says. I would rather explain a sparse invoice than explain a corpus.</p>
-<p>If you want the operational details, they live on the product site, not here. This page is the position. The position is simple. The router in the middle sees everything. It should remember nothing. I ship from Kashmir, I quote in writing, and I will not take a job that needs me to hold your prompts in a database so a model vendor can get smarter on your customers. There are plenty of people who will. I am not one of them.</p>
+<p>Say you ask your coding assistant to explain one line of code. Later you open the usage page on <a href="https://routing.run" target="_blank" rel="noopener">routing.run</a> and see 18,000 input tokens for that call. What on earth did your editor send?</p>
+<p>I can tell you which model handled the request and how much you paid for it. I can't pull up those 18,000 tokens and tell you which files your editor included. I chose to give up that bit of debugging convenience when I built the router.</p>
+<h2>What passes through the router</h2>
+<p>If you're using the OpenAI SDK, you can point it at routing.run by changing the base URL and API key. The router reads the request and forwards it to a provider that can serve the model you picked.</p>
+<p>Your question might be the shortest part of the request. An editor can include source files from a private repo. An assistant with access to a support tool might send a whole customer record along with your question. I don't want a copy of that sitting in my logs every time somebody asks for help.</p>
+<p>Both the prompt and the reply pass through memory. Once the response goes out, routing.run discards the contents. The model provider still gets the request and has its own rules about what it keeps. That's worth checking separately if you're working with customer data.</p>
+<h2>What I can look up later</h2>
+<p>The usage record includes the model and provider, when the call ran, how many tokens went in and out, and what it cost. We also keep timing and error information so we can see when a provider starts having trouble. The <a href="https://routing.run/privacy/" target="_blank" rel="noopener">privacy policy</a> covers the rest, including the network information we use to limit abuse.</p>
+<p>While a request is still in progress, the router can try another eligible provider if the first one fails. For streaming calls I draw the line at the first bit of the answer that reaches your app. Otherwise you could get half a function from one model run and the beginning of a slightly different function from the next.</p>
+<p>Replaying a failed call tomorrow would mean saving the original request today. That's where this gets inconvenient. If a bug only shows up with a particular tool result, I'd need your help putting together a small example that reproduces it without the customer data.</p>
+<p>For that 18,000-token call, I'd start in the editor. If it lets you choose the context, try the same question in a fresh chat with just the line selected. You can compare the two charges side by side without pasting any source code into a support ticket.</p>
         </div>
       </article>
       <aside class="post-related" aria-label="Related">

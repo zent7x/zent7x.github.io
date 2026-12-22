@@ -28,12 +28,12 @@ zentex here is a person, unrelated to the companies and products that share the 
 - [tally](https://zent7x.com/projects#tally): Private finance planning that stays in your browser. TypeScript, MIT. Source: https://github.com/zent7x/tally
 
 ## Writing
-- [Instagram is ruining your relationship](https://zent7x.com/blog/instagram-is-ruining-your-relationship): How Instagram quietly resets what a normal relationship looks like, and why so many now end over nothing you can name.
-- [Arriving too early](https://zent7x.com/blog/arriving-too-early): A theory about why getting rich young can feel worse than being broke.
-- [Pack the repo, not the prompt](https://zent7x.com/blog/pack-the-repo-not-the-prompt): grasp indexes a codebase too big for one window, then packs only the source that belongs in the prompt.
-- [Real Chromium pixels in your terminal](https://zent7x.com/blog/chromium-in-the-terminal): Why terminal-fenster paints actual browser frames into Ghostty instead of faking a text mode web.
-- [Zero prompt logging is the product](https://zent7x.com/blog/zero-prompt-logging): The router in the middle sees everything. routing.run is built on the idea that it should remember nothing.
-- [Authorized means written down](https://zent7x.com/blog/authorized-means-written): How I run security engagements, and why nothing happens before the scope exists on paper.
+- [Instagram is ruining your relationship](https://zent7x.com/blog/instagram-is-ruining-your-relationship): How a birthday reel can turn into an argument about who plans dinner, and what we know about comparing couples online.
+- [Arriving too early](https://zent7x.com/blog/arriving-too-early): What happens to the years you would have spent looking forward to something if you can afford it tomorrow?
+- [Pack the repo, not the prompt](https://zent7x.com/blog/pack-the-repo-not-the-prompt): How grasp found React's hook implementation when a search for the same words put an ESLint test first.
+- [Real Chromium pixels in your terminal](https://zent7x.com/blog/chromium-in-the-terminal): How terminal-fenster draws Chromium pages inside Ghostty and figures out where you clicked.
+- [Zero prompt logging is the product](https://zent7x.com/blog/zero-prompt-logging): What I can tell you about a surprisingly expensive request on routing.run, and why I can't replay it.
+- [Authorized means written down](https://zent7x.com/blog/authorized-means-written): What I put in writing before taking on a security review and how I kept the team at Publive informed.
 
 ## More
 - [Full text of this site](https://zent7x.com/llms-full.txt): every project description and article in one file.

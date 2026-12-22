@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VSmtB4eOmA2GEWxtVCAtAY2auHNH/M9b13ZNvU0nNyg='; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Real Chromium pixels in your terminal · Adeeb Bashir</title>
-  <meta name="description" content="Why terminal-fenster paints actual browser frames into Ghostty instead of faking a text mode web." />
+  <meta name="description" content="How terminal-fenster draws Chromium pages inside Ghostty and figures out where you clicked." />
   <meta name="author" content="Adeeb Bashir" />
   <meta name="robots" content="index,follow,max-image-preview:large" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -15,7 +15,7 @@
   <meta property="og:site_name" content="zentex" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Real Chromium pixels in your terminal · Adeeb Bashir" />
-  <meta property="og:description" content="Why terminal-fenster paints actual browser frames into Ghostty instead of faking a text mode web." />
+  <meta property="og:description" content="How terminal-fenster draws Chromium pages inside Ghostty and figures out where you clicked." />
   <meta property="og:url" content="https://zent7x.com/blog/chromium-in-the-terminal" />
   <meta property="og:image" content="https://zent7x.com/media/og-chromium-in-the-terminal.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -25,17 +25,17 @@
   <meta name="twitter:site" content="@zent7x" />
   <meta name="twitter:creator" content="@zent7x" />
   <meta name="twitter:title" content="Real Chromium pixels in your terminal · Adeeb Bashir" />
-  <meta name="twitter:description" content="Why terminal-fenster paints actual browser frames into Ghostty instead of faking a text mode web." />
+  <meta name="twitter:description" content="How terminal-fenster draws Chromium pages inside Ghostty and figures out where you clicked." />
   <meta name="twitter:image" content="https://zent7x.com/media/og-chromium-in-the-terminal.jpg" />
   <meta property="article:published_time" content="2026-08-02" />
-  <meta property="article:modified_time" content="2026-09-20" />
+  <meta property="article:modified_time" content="2026-12-23" />
   <meta property="article:author" content="https://zent7x.com/" />
   <link rel="alternate" type="application/rss+xml" title="zentex · Writing" href="https://zent7x.com/feed.xml" />
   <link rel="preload" href="/assets/geist-sans-latin-400-normal-gapTbOY8.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
   <link rel="icon" href="/favicon-256.png" type="image/png" sizes="256x256" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://zent7x.com/blog/chromium-in-the-terminal#post","headline":"Real Chromium pixels in your terminal","description":"Why terminal-fenster paints actual browser frames into Ghostty instead of faking a text mode web.","url":"https://zent7x.com/blog/chromium-in-the-terminal","datePublished":"2026-08-02","dateModified":"2026-09-20","author":{"@type":"Person","@id":"https://zent7x.com/#person","name":"Adeeb Bashir","alternateName":["zentex","zent7x"],"url":"https://zent7x.com/","jobTitle":"Founder and security researcher","sameAs":["https://github.com/zent7x","https://x.com/zent7x","https://www.linkedin.com/in/adeeb-ahmad-555131340/"]},"publisher":{"@id":"https://zent7x.com/#person"},"image":"https://zent7x.com/media/og-chromium-in-the-terminal.jpg","mainEntityOfPage":"https://zent7x.com/blog/chromium-in-the-terminal","isPartOf":{"@type":"Blog","@id":"https://zent7x.com/blog#blog","name":"zentex · Writing","url":"https://zent7x.com/blog"},"inLanguage":"en","wordCount":998},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"zentex","item":"https://zent7x.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://zent7x.com/blog"},{"@type":"ListItem","position":3,"name":"Real Chromium pixels in your terminal","item":"https://zent7x.com/blog/chromium-in-the-terminal"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","@id":"https://zent7x.com/blog/chromium-in-the-terminal#post","headline":"Real Chromium pixels in your terminal","description":"How terminal-fenster draws Chromium pages inside Ghostty and figures out where you clicked.","url":"https://zent7x.com/blog/chromium-in-the-terminal","datePublished":"2026-08-02","dateModified":"2026-12-23","author":{"@type":"Person","@id":"https://zent7x.com/#person","name":"Adeeb Bashir","alternateName":["zentex","zent7x"],"url":"https://zent7x.com/","jobTitle":"Founder and security researcher","sameAs":["https://github.com/zent7x","https://x.com/zent7x","https://www.linkedin.com/in/adeeb-ahmad-555131340/"]},"publisher":{"@id":"https://zent7x.com/#person"},"image":"https://zent7x.com/media/og-chromium-in-the-terminal.jpg","mainEntityOfPage":"https://zent7x.com/blog/chromium-in-the-terminal","isPartOf":{"@type":"Blog","@id":"https://zent7x.com/blog#blog","name":"zentex · Writing","url":"https://zent7x.com/blog"},"inLanguage":"en","wordCount":626},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"zentex","item":"https://zent7x.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://zent7x.com/blog"},{"@type":"ListItem","position":3,"name":"Real Chromium pixels in your terminal","item":"https://zent7x.com/blog/chromium-in-the-terminal"}]}]}</script>
   <script>try{if(localStorage.getItem('zentex-theme')==='light')document.documentElement.classList.add('site-white')}catch(_){}</script>
   <link rel="stylesheet" href="/portfolio.css" />
   <link rel="stylesheet" href="/pages.css" />
@@ -66,28 +66,26 @@
       <article class="post">
         <header class="post-head">
           <h1>Real Chromium pixels in your terminal</h1>
-          <p class="post-meta"><span>By <a href="/" rel="author">Adeeb Bashir</a></span><time datetime="2026-08-02">August 2, 2026</time><span>5 min read</span></p>
+          <p class="post-meta"><span>By <a href="/" rel="author">Adeeb Bashir</a></span><time datetime="2026-08-02">August 2, 2026</time><span>3 min read</span></p>
         </header>
         <div class="prose">
-<p>Terminal browsers usually cheat. They parse HTML, throw away the layout, and print what survives. That works for reading a man page online and falls apart the moment a page depends on its real rendering, which in 2026 is nearly every page.</p>
-<h2>The cheat</h2>
-<p>Lynx, w3m, and the modern copies of that idea are text-mode browsers. They download the document, keep the strings, and invent a layout that fits a grid of cells. Images become <code>[IMG]</code>. CSS becomes a suggestion. JavaScript becomes a problem you ignore. For a page that is a document, this is fine. For a page that is an application, it is a different product pretending to be a browser.</p>
-<p>I kept reaching for those tools anyway. My work lives in a terminal. The editor is there, the git graph is there, the agent loop is there. Opening Chrome to check a preview, a dashboard, or a docs page meant leaving the place I was already thinking. A hundred times a day is not a workflow. It is a tax.</p>
-<p>So I looked at what a terminal can actually display now. <a href="https://ghostty.org/" target="_blank" rel="noopener">Ghostty</a> speaks the <a href="https://sw.kovidgoyal.net/kitty/graphics-protocol/" target="_blank" rel="noopener">Kitty graphics protocol</a>. That protocol is not a screenshot pasted into the scrollback. It is a way to put pixels in the same grid as your text, then keep using the terminal as a terminal. Splits, keybindings, and scrollback still belong to Ghostty. The page is just another kind of cell content.</p>
-<h2>Real pixels</h2>
-<p><a href="/terminal-fenster/">terminal-fenster</a> takes the other road. Chromium renders the page offscreen, for real. A Rust core converts each frame into terminal graphics and writes it through Kitty. The engine is Electron with the sandbox on. There is no Node in the page, no context leak, no DevTools port hanging off localhost. The control socket is mode 0600 inside a directory that is 0700. Nothing in this stack is a toy HTML parser with extra steps.</p>
-<p><img src="/media/blog/chromium-terminal.jpg" alt="Ghostty showing a real web page painted as Chromium pixels through the Kitty graphics protocol, not a text-mode approximation." loading="lazy" /></p>
-<p>That screenshot is a Ghostty capture on macOS. The page is the page. Flexbox, webfonts, canvas, and the rest of the 2026 web survive because Chromium is drawing them. If a site needs a real engine, it gets a real engine. The terminal is the window, not the renderer.</p>
-<p>I wrote this down in public because the other demos in this category usually hide the cost. A full-viewport repaint at 2108×1406 on the old direct path was about 7 frames a second. Encoding was not the bottleneck. Getting a huge bitmap through a PTY was. The current compositor keeps a retained RGB canvas, tiles the damage, and uses shared memory for dense local repaints when the terminal will take it. Sparse updates are small. The honest number for displayed frames per second on a busy full-viewport animation is still a release gate, not a marketing line. <a href="/terminal-fenster/">The status page</a> says what is verified and what is not.</p>
-<h2>Input the other way</h2>
-<p>Pixels without input is a slideshow. Keys and clicks in the terminal are mapped back into Chromium events. You can scroll, click, type, fill a form, and log in without leaving the shell. Mouse coordinates come in as pixels when the terminal speaks SGR-Pixels, and as cells when it does not. iTerm2 reports SGR-Pixels as permanently reset, so treating those as pixels would collapse the whole page into the top-left corner. The pointer mapping has to know the difference. The e2e suite clicks a target and asserts the pixels under the cursor actually changed. A click that does not move paint is a lie.</p>
-<p>Ctrl+q quits. Ctrl+l opens a URL. Ctrl+f finds in the page. Tabs exist, up to sixteen, with a strip that belongs to the terminal rather than to a fake browser chrome floating on top of it. MCP sessions stay single-tab and isolated from the interactive session on purpose. An agent driving a browser should not share cookies with the one I am looking at.</p>
-<h2>Why Ghostty, and what that does not mean</h2>
-<p>Ghostty on macOS is the configuration I have actually driven end to end. Kitty and WezTerm speak the same graphics protocol and should work. I have not sat in those terminals and signed that off. Apple Terminal has no graphics protocol, so interactive <code>open</code> refuses it and points you at <code>--headless</code>. Headless is the right mode for scripts, CI, and agents. It is not a secret second product. It is the same engine without a PTY to paint into.</p>
-<p>The name is German for terminal window. I meant it literally. A terminal window that is also a browser window, not a text approximation of one. If you want the source, it is <a href="https://github.com/zent7x/terminal-fenster" target="_blank" rel="noopener">on GitHub</a>. MIT. No signed binaries yet, no <code>curl | bash</code> release, no claim that Linux interactive rendering is as proven as the macOS Ghostty path. Experimental source alpha is the true status. I would rather write that twice than ship a download that pretends otherwise.</p>
-<h2>What this is for</h2>
-<p>I built it because switching to a browser window was the most annoying part of a day spent in a terminal. Docs, previews, a sticky admin page, a local dashboard that only exists on localhost. Those are the jobs. It is not a daily-driver replacement for a full browser until signing, memory, and terminal coverage say so. Chromium still has a memory floor. A short about:blank probe on the engine was in the hundreds of megabytes of summed RSS. That is the cost of a real engine, and I am not going to hide it behind a GIF.</p>
-<p>If you work the way I do, the useful test is simple. Open the page you keep alt-tabbing to. If it looks like the page, and you can click it, the experiment worked. If it does not, file it against the source, not against a landing page. The landing page is <a href="/terminal-fenster/">here</a>. The writing is this post. The code is the thing that has to be true.</p>
+<p>It took a fair bit of work to get Chromium running in a terminal. The page I picked to show you is Hacker News, which you could have read perfectly well in Lynx.</p>
+<p><img src="/media/blog/chromium-terminal.jpg" alt="Hacker News open in Ghostty on macOS, with the terminal-fenster tab strip and URL below the page." loading="lazy" /></p>
+<p>One thing I kept switching to Chrome for was a local preview. If I'm changing some CSS, I want to see where the text wraps at the width of the pane next to my editor. A text browser does its own wrapping, which makes it pretty useless for that particular job.</p>
+<p><a href="https://ghostty.org/" target="_blank" rel="noopener">Ghostty</a> can display images through the <a href="https://sw.kovidgoyal.net/kitty/graphics-protocol/" target="_blank" rel="noopener">Kitty graphics protocol</a>. I built <a href="/terminal-fenster/">terminal-fenster</a> around that. Chromium renders the page offscreen in Electron. A Rust process takes the frames and paints them into the terminal pane. I can resize the split in Ghostty and watch the page reflow.</p>
+<h2>Where did I click?</h2>
+<p>Take the search box near the bottom of that screenshot. If you click inside it, the browser needs to know how far down the page your pointer is. The answer might come back from the terminal as a row number.</p>
+<p>Ghostty on my Mac reports mouse positions in pixels. iTerm2 3.6.9 understands the graphics protocol too, but reports the SGR-Pixels mouse mode as permanently reset. Its coordinates are in character cells. Pass row 40 straight through to Chromium as pixel 40 and a click near the bottom lands up in the header.</p>
+<p>The Rust side asks the terminal which units it uses and converts the coordinates when it needs to. One of the end-to-end tests clicks a target that changes colour and checks the pixels under the cursor. I like that test because the browser can receive a perfectly valid click in entirely the wrong place.</p>
+<h2>Moving a whole frame</h2>
+<p>At 2108 × 1406, a single RGB frame takes up nearly 9 MB. In an early run on my M4, encoding a full repaint took about 2.7 milliseconds. Sending the compressed image through the pseudoterminal slowed the whole loop down to about seven frames a second.</p>
+<p>For small changes I keep the previous image in memory and send just the tiles that changed. Think of the cursor blinking in that search box. There's no reason to send all thirty headlines again.</p>
+<p>When most of the page changes, the local version can put the frame in shared memory and send Ghostty a short command to pick it up. I still need to measure how many frames Ghostty actually displays during a busy animation. The earlier benchmark counted frames received from Chromium.</p>
+<p>There's also the cost of running Chromium in the first place. Even with a blank page I measured about 281 MB of resident memory summed across the headless engine processes. That sum can count shared memory more than once.</p>
+<h2>Trying it</h2>
+<p>Ghostty on macOS is the setup I've tested end to end. After building from <a href="https://github.com/zent7x/terminal-fenster" target="_blank" rel="noopener">the MIT-licensed source</a>, run <code>terminal-fenster open news.ycombinator.com</code> to get the view above. <code>Ctrl+l</code> opens another URL, <code>Ctrl+f</code> searches the page and <code>Ctrl+q</code> quits. The tab strip along the bottom holds up to sixteen tabs.</p>
+<p>Electron runs the page in a sandbox with Node access disabled. The engine listens on a Unix socket with permissions <code>0600</code> inside a <code>0700</code> directory. There's no DevTools port open on localhost. If an agent connects over MCP, it gets a separate single-tab session so it can't pick up the cookies from my interactive tabs.</p>
+<p>Kitty and WezTerm support the graphics protocol, though I haven't run the same checks there or in a live Linux terminal. Apple Terminal needs <code>--headless</code>, which is also what I'd use for a script. It's still an experimental build without signed binaries. The <a href="/terminal-fenster/">project page</a> lists what's been tested so far.</p>
         </div>
       </article>
       <aside class="post-related" aria-label="Related">
