@@ -9,7 +9,7 @@ const posts = [...articles].sort((a, b) => b.date.localeCompare(a.date));
 const person = `${origin}/#person`;
 const email = 'zentex@warm.run';
 // Change these only when the page's content changes.
-const homeModified = '2026-12-16';
+const homeModified = '2026-12-23';
 const projectsModified = '2026-12-16';
 
 export const bio = 'Adeeb Bashir, known online as zentex (handle zent7x), is a founder and security researcher in Kashmir, India. Adeeb is building warm.run and routing.run and makes open-source developer tools.';
@@ -302,7 +302,7 @@ ${posts.map((post) => `    <item>
 export function renderSitemap() {
   const entries = [
     ['/', homeModified], ['/projects', projectsModified],
-    ['/blog', posts.map((post) => post.date).sort().at(-1)],
+    ['/blog', posts.map((post) => post.modified).sort().at(-1)],
     ...posts.map((post) => [`/blog/${post.slug}`, post.modified]),
     // Served by their own repositories under this domain.
     ['/terminal-fenster/'], ['/codemap/'], ['/tally/'],
